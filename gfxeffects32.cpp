@@ -5,7 +5,7 @@
 
 void juliaSet()
 {
-    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, 0, "Julia-Set")) return;
+    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, false, "Julia-Set")) return;
 
     int32_t i = 0;
 
@@ -210,7 +210,7 @@ void fireDemo1()
     uint8_t avg = 0;
     int32_t i = 0, sum = 0;
     
-    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, 0, "Fire")) return;
+    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, false, "Fire")) return;
 
     //get drawing buffer
     uint32_t* frameBuff = (uint32_t*)getDrawBuffer();
@@ -267,7 +267,7 @@ static uint32_t fires[SCR_HEIGHT][SCR_WIDTH] = { 0 };
 void fireDemo2()
 {
     //set up the screen
-    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, 0, "Fire")) return;
+    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, false, "Fire")) return;
 
     uint32_t** pixels = (uint32_t**)calloc(SCR_HEIGHT, sizeof(uint32_t*));
     if (!pixels) return;
@@ -454,7 +454,7 @@ void rayCasting()
 
     //init screen mode
     if (!loadFont("assets/sysfont.xfn", 0)) return;
-    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, 0, "Ray-casting [Fast version] -- Keys: Use arrows to move your works!")) return;
+    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, false, "Ray-casting [Fast version] -- Keys: Use arrows to move your works!")) return;
 
     //matrix textures
     uint32_t** textures[TEXTURE_COUNT] = { 0 };
@@ -804,7 +804,7 @@ void rayCasting()
 
 void basicDrawing()
 {
-    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, 0, "2D Primitives")) return;
+    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, false, "2D Primitives")) return;
 
     //this is outsize screen
     int32_t x1 = -50, y1 = -20, x2 = 1000, y2 = 1200;
@@ -844,7 +844,7 @@ void imageArithmetic()
     if (!loadTexture(&image2, &w, &h, "assets/photo2.png")) return;
 
     //set up the screen
-    if (!initScreen(w, h, 32, 0, "Image Arithmetic")) return;
+    if (!initScreen(w, h, 32, false, "Image Arithmetic")) return;
 
     const int32_t size = w * h;
     uint32_t* result = (uint32_t*)getDrawBuffer();
@@ -935,7 +935,7 @@ void crossFading()
     if (!loadTexture(&image2, &w, &h, "assets/photo2.png")) return;
     
     //set up the screen
-    if (!initScreen(w, h, 32, 0, "Cross-Fading")) return;
+    if (!initScreen(w, h, 32, false, "Cross-Fading")) return;
     
     const int32_t size = w * h;
     uint32_t* result = (uint32_t*)getDrawBuffer();
@@ -971,7 +971,7 @@ void crossFading()
 void juliaExplorer()
 {
     if (!loadFont("assets/sysfont.xfn", 0)) return;
-    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, 0, "Julia-Explorer")) return;
+    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, false, "Julia-Explorer")) return;
 
     //windows title buffer (add FPS)
     char sbuff[200] = { 0 };
@@ -1230,7 +1230,7 @@ void juliaExplorer()
 void mandelbrotSet()
 {
     //make larger to see more detail!
-    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, 0, "Mandelbrot-Set")) return;
+    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, false, "Mandelbrot-Set")) return;
 
     int32_t i = 0;
 
@@ -1377,7 +1377,7 @@ void mandelbrotSet()
 void mandelbrotExporer()
 {
     if (!loadFont("assets/sysfont.xfn", 0)) return;
-    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, 0, "Mandelbrot-Explorer")) return;
+    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, false, "Mandelbrot-Explorer")) return;
 
     //windows title buffer (add FPS)
     char sbuff[200] = { 0 };
@@ -1621,7 +1621,7 @@ static uint32_t plasma[SCR_HEIGHT][SCR_WIDTH] = { 0 };
 
 void plasmaDemo()
 {
-    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, 0, "Plasma")) return;
+    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, false, "Plasma")) return;
 
     int32_t paletteShift = 0;
     
@@ -1691,7 +1691,7 @@ static int32_t angleBuff[SCR_HEIGHT][SCR_WIDTH] = { 0 };
 
 void tunnelDemo()
 {
-    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, 0, "Tunnel")) return;
+    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, false, "Tunnel")) return;
 
     int32_t tw = 0, th = 0, i = 0;
     uint32_t* ptext = NULL;
@@ -1903,7 +1903,7 @@ void imageFillter()
     if (!loadTexture(&ptex, &tw, &th, "assets/photo3.png")) return;
 
     //set up the screen
-    if (!initScreen(tw, th, 32, 0, "Filters")) return;
+    if (!initScreen(tw, th, 32, false, "Filters")) return;
 
     uint32_t** image = (uint32_t**)calloc(th, sizeof(uint32_t*));
     if (!image) return;
@@ -2670,7 +2670,7 @@ void runRayCasting()
     uint64_t time = 0, oldTime = 0;
 
     if (!loadFont("assets/sysfont.xfn", 0)) return;
-    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, 0, "Raycasting [Shader] -- Arrows: move; Q/Z: lookup; E/C: fly/crouch; Tab:show/hide maze")) return;
+    if (!initScreen(SCR_WIDTH, SCR_HEIGHT, 32, false, "Raycasting [Shader] -- Arrows: move; Q/Z: lookup; E/C: fly/crouch; Tab:show/hide maze")) return;
     if (!initData()) return;
 
     //start the main loop
@@ -4486,7 +4486,7 @@ void updateFirework(int32_t index, int32_t width, int32_t height)
 
 void fireworksDemo()
 {
-    if (!initScreen(1024, 768, 32, 0, "Fireworks Demo", false, true)) return;
+    if (!initScreen(1024, 768, 32, false, "Fireworks Demo", true, false, true)) return;
 
     const int width = getDrawBufferWidth();
     const int height = getDrawBufferHeight();

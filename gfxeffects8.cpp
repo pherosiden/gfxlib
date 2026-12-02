@@ -49,7 +49,7 @@ namespace juliaSetEffect {
     //call with juliaSet(256, -0.7, 0.27015, 1, 0, 0);
     void runJulia(int32_t iters, double cre, double cim, double zoom, double mx, double my)
     {
-        if (!initScreen(SCREEN_WIDTH, SCREEN_HEIGHT, 8, 0, "Julia-Set Demo")) return;
+        if (!initScreen(SCREEN_WIDTH, SCREEN_HEIGHT, 8, false, "Julia-Set Demo")) return;
 
         int32_t mwidth = 0, mheight = 0;
         uint8_t* pixels = (uint8_t*)getDrawBuffer(&mwidth, &mheight);
@@ -94,7 +94,7 @@ namespace juliaSetEffect {
     //call with mandelbrotSet(512, 1179.8039, -0.743153, -0.139405);
     void runMandelbrot(int32_t iters, double zoom, double mx, double my)
     {
-        if (!initScreen(SCREEN_WIDTH, SCREEN_HEIGHT, 8, 0, "Mandelbrot-Set")) return;
+        if (!initScreen(SCREEN_WIDTH, SCREEN_HEIGHT, 8, false, "Mandelbrot-Set")) return;
 
         int32_t mwidth = 0, mheight = 0;
         uint8_t* pixels = (uint8_t*)getDrawBuffer(&mwidth, &mheight);
@@ -151,7 +151,7 @@ namespace fadePaletteEffect {
         const RGBA dst[256] = { 0 };
         RGBA src[256] = { 0 };
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fade-IO")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fade-IO")) return;
         
         uint8_t* vbuff = (uint8_t*)getDrawBuffer();
         if (!loadPNG(vbuff, src, "assets/arnold.png")) return;
@@ -283,7 +283,7 @@ namespace bumpMapEffect {
 
         createEnvironmentMap();
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Bump-Mapping -- Move your mouse!")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Bump-Mapping -- Move your mouse!")) return;
         if (!loadPNG(vbuff2[0], NULL, "assets/intro.png")) return;
         
         setFadePalette();
@@ -332,7 +332,7 @@ namespace fireBumpEffect {
         int16_t i = 0;
         RGBA pal[256] = { 0 };
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fire-Bump")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fire-Bump")) return;
         if (!loadPNG(vbuff1[0], NULL, "assets/author.png")) return;
 
         for (i = 0; i < 8; i++) limit[i] = 127 * (i + 1);
@@ -408,7 +408,7 @@ namespace circleEffect {
         
         preCalc();
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Circle -- Move your mouse!")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Circle -- Move your mouse!")) return;
         if (!loadPNG(vbuff1[0], pal, "assets/image.png")) return;
         if (!loadPNG(vbuff3[0], NULL, "assets/wall.png")) return;
         
@@ -552,7 +552,7 @@ namespace crossFadeEffect {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Cross-Fade")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Cross-Fade")) return;
 
         FILE *fp = fopen("assets/fade.dat", "rb");
         if (!fp)
@@ -1377,7 +1377,7 @@ namespace rainEffect {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Rain-Effect")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Rain-Effect")) return;
 
         densityAdd = DENSITY_INIT;
         vmem = (uint8_t*)getDrawBuffer();
@@ -1598,7 +1598,7 @@ namespace waterEffect {
         uint32_t frames = 0;
         uint16_t page = 0;
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Water")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Water")) return;
         if (!loadPNG(dbuff[0], pal, "assets/sea.png")) return;
 
         setPalette(pal);
@@ -1722,7 +1722,7 @@ namespace skyEffect {
         memset(pal, 0, sizeof(pal));
         memset(layer, 0, sizeof(layer));
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Sky-Plasma")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Sky-Plasma")) return;
 
         for (x = 1; x < 128; x++)
         {
@@ -2131,7 +2131,7 @@ namespace phongShaderEffect {
     {
         int16_t i = 0;
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Phong-Shader")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Phong-Shader")) return;
         initialize();
 
         while (!finished(SDL_SCANCODE_RETURN))
@@ -2241,7 +2241,7 @@ namespace plasmaTextureEffect {
         vs = 50;
         zoom = true;
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Plasma-Mapping")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Plasma-Mapping")) return;
 
         for (i = 0; i < 360; i++) lookup[i] = uint16_t(cos(i * M_PI / 180) * 128);
 
@@ -2667,7 +2667,7 @@ namespace fireDownEffect {
     {
         memset(pal, 0, sizeof(pal));
         
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fire-Blur")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fire-Blur")) return;
         for (int16_t i = 0; i < 256; i++) sinTab[i] = roundf(sin(i * M_PI / 128) * 64);
 
         showFire();
@@ -2957,7 +2957,7 @@ namespace fireTextureEffect {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fire-Mapping")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fire-Mapping")) return;
 
         memset(pal, 0, sizeof(pal));
         initialize();
@@ -3203,7 +3203,7 @@ namespace fireTextureEffect2 {
         RGBA pal[256] = { 0 };
         memset(pal, 0, sizeof(pal));
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fire-Mapping")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fire-Mapping")) return;
 
         for (int16_t j = 0; j < 256; j++) stab[j] = int16_t(sin(j * M_PI / 128) * DIVD);
 
@@ -3455,7 +3455,7 @@ namespace fireTextureEffect3 {
         RGBA pal[256] = { 0 };
         memset(pal, 0, sizeof(pal));
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fire-Mapping")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fire-Mapping")) return;
 
         for (int16_t j = 0; j < 256; j++) stab[j] = int16_t(sin(j * M_PI / 128) * DIVD);
 
@@ -3650,7 +3650,7 @@ namespace tunnelEffect {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Tunnel")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Tunnel")) return;
         showTunnel();
     }
 }
@@ -4453,7 +4453,7 @@ namespace textureMappingEffect {
             }
         }
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Texture-Mapping")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Texture-Mapping")) return;
         if (!loadTexture()) return;
         
         setUpPoints();
@@ -4547,7 +4547,7 @@ namespace bitmapRotateEffect {
         uint16_t dist = 800;
         uint16_t inc = 65535;
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Rotate-Bitmap")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Rotate-Bitmap")) return;
         if (!loadTexture()) return;
 
         makeTables();
@@ -5385,7 +5385,7 @@ namespace intro16kDemo {
         memset(rgbpal, 0, sizeof(rgbpal));
         memset(outrgb, 0, sizeof(outrgb));
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "16K-Intro")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "16K-Intro")) return;
         
         initSinTable();
         initBlobs();
@@ -6913,7 +6913,7 @@ namespace textScrollingEffect {
     void run()
     {
         RGBA pal[256] = { 0 };
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Text-Scrolling")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Text-Scrolling")) return;
         if (!loadPNG(vbuff[0], pal, "assets/friend.png")) return;
         setPalette(pal);
         memcpy(vmem, vbuff, IMAGE_SIZE);
@@ -6987,7 +6987,7 @@ namespace fastShowBMP {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fast BMP Show")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fast BMP Show")) return;
         if (!loadBMP("assets/face.bmp")) return;
 
         flipScreen();
@@ -7023,7 +7023,7 @@ namespace EMSEffect {
         RGBA rgb[256] = { 0 };
         uint8_t pal[768] = { 0 };
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "DOS-EMS Simulation")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "DOS-EMS Simulation")) return;
         FILE *fp = fopen("assets/mickey.dat", "rb");
         if (!fp) return;
 
@@ -7264,7 +7264,7 @@ namespace fillterEffect {
     {
         RGBA outPal[256] = { 0 };
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fillter -- Keys: A->M: switched; Spacer: restore")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fillter -- Keys: A->M: switched; Spacer: restore")) return;
         if (!loadPNG(vbuff1[0], pal, "assets/dracula.png")) return;
 
         for (int16_t i = 0; i < 256; i++)
@@ -7669,7 +7669,7 @@ namespace fireworkEffect {
         int16_t i = 0;
         const int32_t arrowsPerFrame = roundf((double(NUM_ARROWS) / (80.0 + EXPLODE_FRAMES + FADEDOWN_FRAMES)) * 1000);
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Firework")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Firework")) return;
         initPalette();
         initCosSinTable();
         initExplodeTable();
@@ -7712,7 +7712,7 @@ namespace candleEffect {
         int16_t x = 0, y = 0, i = 0, j = 0;
 
         memset(rgb, 0, sizeof(rgb));
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Candle")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Candle")) return;
 
         for (i = 0; i < 16; i++)
         {
@@ -7825,7 +7825,7 @@ namespace fireEffect {
 
         memset(pal, 0, sizeof(pal));
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fire")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fire")) return;
 
         for (i = 0; i < 64; i++)
         {
@@ -7941,7 +7941,7 @@ namespace fireEffect2 {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fire")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fire")) return;
         if (!loadPalette("assets/fire.pal")) return;
         initSeed();
 
@@ -7967,7 +7967,7 @@ namespace fireEffect3 {
 
         memset(pal, 0, sizeof(pal));
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fire")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fire")) return;
 
         for (j = 180; j >= 64; j--)
         {
@@ -8190,7 +8190,7 @@ namespace fireEffect4 {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fire")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fire")) return;
         setFirePal();
 
         while (!finished(SDL_SCANCODE_RETURN))
@@ -8361,7 +8361,7 @@ namespace fireEffect5 {
         int16_t i = 0, delta = 0;
         uint8_t k = 0, kk = 0;
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fire")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fire")) return;
         setFirePalette();
 
         FILE *fp = fopen("assets/bline.dat", "rb");
@@ -8461,7 +8461,7 @@ namespace fireEffect6 {
         int16_t col = 0, x = 0;
         int16_t i = 0, j = 0;
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fire -- Spacer: throw a match; W: water; A/S: +/- intensity")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fire -- Spacer: throw a match; W: water; A/S: +/- intensity")) return;
         makePalette();
 
         for (i = 0; i < IMAGE_HEIGHT; i++)
@@ -8567,7 +8567,7 @@ namespace fireEffect7 {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fire")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fire")) return;
         makePalette();
 
         while (!finished(SDL_SCANCODE_RETURN))
@@ -8671,7 +8671,7 @@ namespace fireEffect8 {
         memset(sinus, 0, 1000);
         memset(randomize, 0, 19200);
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fire")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fire")) return;
         
         for (i = 0; i < 1000; i++)
         {
@@ -8762,7 +8762,7 @@ namespace holeEffect1 {
         }
 
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Hole")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Hole")) return;
 
         for (i = 0; i < 256; i++)
         {
@@ -8908,7 +8908,7 @@ namespace holeEffect2 {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Hole")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Hole")) return;
         calcTables();
         makeDegradated(50, 50, 64);
         drawHole();
@@ -9341,7 +9341,7 @@ namespace holeEffect3 {
             sinx[i] = int16_t(sin(i * M_PI / 128) * 45);
         }
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Hole -- Keys: 1->6: switch effect")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Hole -- Keys: 1->6: switch effect")) return;
 
         minx = 0;
         miny = 0;
@@ -9455,7 +9455,7 @@ namespace kaleidoScopeEffect {
 
     void run()
     {
-        if (!initScreen(SCREEN_WIDTH, SCREEN_HEIGHT, 8, 0, "Kaleido-Scope")) return;
+        if (!initScreen(SCREEN_WIDTH, SCREEN_HEIGHT, 8, false, "Kaleido-Scope")) return;
 
         const int16_t cx = getDrawBufferWidth() >> 1;
         const int16_t cy = getDrawBufferHeight() >> 1;
@@ -9612,7 +9612,7 @@ namespace kaleidoScopeEffect2 {
 
     void run(uint8_t mode)
     {
-        if (!initScreen(SCREEN_WIDTH, SCREEN_HEIGHT, 8, 0, "Kaleido-Scope")) return;
+        if (!initScreen(SCREEN_WIDTH, SCREEN_HEIGHT, 8, false, "Kaleido-Scope")) return;
 
         if (mode) makeRainbowPalette();
 
@@ -9708,7 +9708,7 @@ namespace fastFillCircleEffect {
     {
         memset(pal, 0, sizeof(pal));
 
-        if (!initScreen(SCREEN_WIDTH, SCREEN_HEIGHT, 8, 0, "Fast Filled-Circle")) return;
+        if (!initScreen(SCREEN_WIDTH, SCREEN_HEIGHT, 8, false, "Fast Filled-Circle")) return;
         
         makePalette(0, 63, 32, 16);
         makePalette(64, 32, 63, 16);
@@ -9780,7 +9780,7 @@ namespace flagsEffect {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Flags")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Flags")) return;
         if (!initTexture()) return;
         
         createCosTable();
@@ -9814,7 +9814,7 @@ namespace flagsEffect2 {
 
         for (i = 0; i < 256; i++) sintab[i] = int16_t(sin(8 * M_PI * i / 255) * 10);
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Flags")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Flags")) return;
         makeRainbowPalette();
 
         while (!finished(SDL_SCANCODE_RETURN))
@@ -9901,7 +9901,7 @@ namespace lakeEffect {
 
         for (int16_t i = 0; i < 400; i++) sintab[i] = uint8_t(sin(5 * M_PI * i / 100) * 3 + 3);
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Lake")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Lake")) return;
         if (!loadPNG(vbuff[0], pal, "assets/palio.png")) return;
         setPalette(pal);
 
@@ -9959,7 +9959,7 @@ namespace landScapeGeneration {
         RGBA pal[256] = { 0 };
         memset(pal, 0, sizeof(pal));
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "LandScape-Generation")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "LandScape-Generation")) return;
 
         for (uint8_t i = 0; i < 64; i++)
         {
@@ -10145,7 +10145,7 @@ namespace landScapeEffect {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "LandScape -- Move your mouse, left click to exit...")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "LandScape -- Move your mouse, left click to exit...")) return;
         setPalette();
         generateLandScape();
         setMousePosition(IMAGE_WIDTH, IMAGE_HEIGHT);
@@ -10214,7 +10214,7 @@ namespace lensEffect {
     {
         RGBA pal[256] = { 0 };
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Lens")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Lens")) return;
         if (!loadPNG(vbuff2[0], pal, "assets/sunflow.png")) return;
         setPalette(pal);
 
@@ -10352,7 +10352,7 @@ namespace zoomInEffect {
     {
         RGBA pal[256] = { 0 };
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Len Zoom-In -- Move your mouse, left click to exit...")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Len Zoom-In -- Move your mouse, left click to exit...")) return;
         if (!loadPNG(vbuff1[0], pal, "assets/insect.png")) return;
         setPalette(pal);
 
@@ -10520,7 +10520,7 @@ namespace zoomOutEffect {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Len Zoom-Out")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Len Zoom-Out")) return;
         preCalculate();
 
         int16_t oldx = 0;
@@ -10649,7 +10649,7 @@ namespace lineBobEffect {
 
     void run()
     {
-        if (!initScreen(SCREEN_WIDTH, SCREEN_HEIGHT, 8, 0, "Line-Bob")) return;
+        if (!initScreen(SCREEN_WIDTH, SCREEN_HEIGHT, 8, false, "Line-Bob")) return;
         lineBob();
         cleanup();
     }
@@ -10912,7 +10912,7 @@ namespace lineBlurEffect {
         memset(vbuff, 0, IMAGE_SIZE);
         memset(&points, 0, sizeof(TPoint));
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Line-Blur")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Line-Blur")) return;
         setColors();
 
         points.x0 = (rand() % (IMAGE_MIDX - 2)) + 1;
@@ -11170,7 +11170,7 @@ namespace mazeGeneration {
     void run()
     {
         if (!loadFont("assets/sysfont.xfn", 0)) return;
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Maze-Generation -- Keys: spacer change maze; enter save maze")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Maze-Generation -- Keys: spacer change maze; enter save maze")) return;
 
         do {
             clearMaze();
@@ -11294,7 +11294,7 @@ namespace pixelMorphingEffect {
     {
         RGBA pal[256] = { 0 };
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Pixel-Morphing")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Pixel-Morphing")) return;
         if (!loadPNG(vbuff[0], pal, "assets/duke.png")) return;
 
         setPalette(pal);
@@ -11487,7 +11487,7 @@ namespace pierraEffect {
             sinus[i] = sin(i * 0.00628318530718);
         }
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fire-Effect")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fire-Effect")) return;
 
         memset(pal, 0, sizeof(pal));
 
@@ -11599,7 +11599,7 @@ namespace plasmaEffect1 {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Plasma-Effect")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Plasma-Effect")) return;
         initPlasma();
 
         angle = 0;
@@ -11678,7 +11678,7 @@ namespace plasmaEffect2 {
         int16_t bob2x = 230;
         int16_t bob2y = 130;
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Plasma-Effect")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Plasma-Effect")) return;
 
         for (x = 0; x < IMAGE_WIDTH; x++) fx[x] = uint8_t((cos(M_PI * x / IMAGE_MIDX) + 1) * 127.5);
         for (x = 0; x < IMAGE_HEIGHT; x++) fy[x] = uint8_t((sin(M_PI * x / IMAGE_MIDY) + 1) * 127.5);
@@ -11741,7 +11741,7 @@ namespace plasmaEffect3 {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Plasma")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Plasma")) return;
 
         memset(pal, 0, sizeof(pal));
         plasmaPalette();
@@ -11820,7 +11820,7 @@ namespace plasmaEffect4 {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Plasma")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Plasma")) return;
         setupSinus();
         setColors();
 
@@ -11972,7 +11972,7 @@ namespace plasmaEffect5 {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Plasma")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Plasma")) return;
 
         memset(pal, 0, sizeof(pal));
         makeCoolPalette();
@@ -12041,7 +12041,7 @@ namespace rippleEffect {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Ripple")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Ripple")) return;
         if (!initTexture()) return;
 
         preCalculate();
@@ -12339,7 +12339,7 @@ namespace rotateMapEffect {
 
         for (i = 0; i < vertices; i++) drawOrder[i] = i;
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Rotate-Map")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Rotate-Map")) return;
 
         memset(pal, 0, sizeof(pal));
         for (i = 1; i <= PALSIZE; i++)
@@ -12512,7 +12512,7 @@ namespace scaleMapEffect {
             sintab[i] = int16_t(sin(2 * M_PI * i / 255) * 60 + 80);
         }
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Scaler -- Keys: 1->3: change mode")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Scaler -- Keys: 1->3: change mode")) return;
         if (!loadPNG(vbuff2[0], pal, "assets/face.png")) return;
 
         setPalette(pal);
@@ -12592,7 +12592,7 @@ namespace shadeBobEffect {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Shade-Bob")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Shade-Bob")) return;
         if (!loadPNG(vbuff[0], NULL, "assets/killer.png")) return;
 
         makePalette();
@@ -12703,7 +12703,7 @@ namespace shadePatternEffect {
 
     void initParameter()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Shade-Bob")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Shade-Bob")) return;
         initBrush();
         if (!loadPNG(vbuff[0], NULL, "assets/killer.png")) return;
         generatePalette();
@@ -12868,7 +12868,7 @@ namespace shadeBobSinEffect {
         int16_t x = 0, y = 0;
         RGBA pal[256] = { 0 };
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "ShadeBob-Sin")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "ShadeBob-Sin")) return;
 
         memset(pal, 0, sizeof(pal));
 
@@ -13010,7 +13010,7 @@ namespace snowFallEffect {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Snow-Fall")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Snow-Fall")) return;
 
         actflk = 0;
         initSnow();
@@ -13424,7 +13424,7 @@ namespace softFireEffect {
         RGBA pal[256] = { 0 };
         uint8_t i = 0, j = 0, k = 0;
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Soft-Fire -- Keys: A/S: +/- fires")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Soft-Fire -- Keys: A/S: +/- fires")) return;
 
         memset(pal, 0, sizeof(pal));
         for (i = 0; i <= 7; i++)
@@ -13728,7 +13728,7 @@ namespace spriteEffect {
         for (i = 0; i < 7; i++) fread(frames[i], SW * SH, 1, fp);
         fclose(fp);
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Sprites -- Keys: A/S: +/- bubmio!")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Sprites -- Keys: A/S: +/- bubmio!")) return;
 
         for (i = 0; i < 16; i++)
         {
@@ -13801,7 +13801,7 @@ namespace starEffect {
     {
         int16_t i = 0;
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Stars")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Stars")) return;
         
         for (i = 0; i < MAXPOINT; i++)
         {
@@ -13877,7 +13877,7 @@ namespace star2dEffect {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "2D-Stars")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "2D-Stars")) return;
         createStar();
 
         while (!finished(SDL_SCANCODE_RETURN))
@@ -13979,7 +13979,7 @@ namespace star3dEffect {
     {
         RGBA pal[256] = { 0 };
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Star-Field -- Keys: A/S: +/- speed; Z/X: +/- density; Arrows: move; B: toggles; Spacer: direction")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Star-Field -- Keys: A/S: +/- speed; Z/X: +/- density; Arrows: move; B: toggles; Spacer: direction")) return;
 
         memset(pal, 0, sizeof(pal));
         initStars();
@@ -14122,7 +14122,7 @@ namespace fontEffect1 {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Fonts")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Fonts")) return;
         if (!loadFont("assets/font001.fnt")) return;
         writeXY(1, 2, "I LOVE ...");
         writeXY(1, 38, "DEMOS!");
@@ -14255,7 +14255,7 @@ namespace fontEffect2 {
         memset(bitmap, 0, sizeof(bitmap));
         calcSin();
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Text")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Text")) return;
         if (!loadFont("assets/font003.fnt")) return;
 
         row = 0;
@@ -14374,7 +14374,7 @@ namespace fontEffect3 {
         memset(bitmap, 0, sizeof(bitmap));
         calcSin();
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Text-Scrolling")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Text-Scrolling")) return;
         if (!loadFont("assets/font002.fnt")) return;
 
         row = 0;
@@ -14497,7 +14497,7 @@ namespace thunderBoltEffect {
         RGBA dst[256] = { 0 };
         RGBA src[256] = { 0 };
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Thunder-Bold")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Thunder-Bold")) return;
 
         memset(dst, 0, sizeof(dst));
         memset(src, 0, sizeof(src));
@@ -14596,7 +14596,7 @@ namespace scrollingEffect {
         RGBA pal[256] = { 0 };
 
         if (!loadFont()) return;
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Text-Scrolling")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Text-Scrolling")) return;
         if (!loadPNG(vbuff[0], pal, "assets/friend.png")) return;
         setPalette(pal);
         memcpy(vmem, vbuff, IMAGE_SIZE);
@@ -14715,7 +14715,7 @@ namespace voxelEffect {
     {
         initTables();
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Voxel -- Keys: A/S: change height; Arrows: move")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Voxel -- Keys: A/S: change height; Arrows: move")) return;
         if (!initMap()) return;
 
         do {
@@ -14791,7 +14791,7 @@ namespace rippleEffect2 {
         int16_t i = 0, j = 0;
         RGBA pal[256] = { 0 };
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Ripple")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Ripple")) return;
 
         memset(pal, 0, sizeof(pal));
         generateLand();
@@ -14908,7 +14908,7 @@ namespace waterFallEffect {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Water-Fall")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Water-Fall")) return;
         makeDrip();
         rotatePalette();
     }
@@ -14950,7 +14950,7 @@ namespace winterEffect {
         uint16_t pos = 0;
         RGBA pal[256] = { 0 };
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Winter")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Winter")) return;
         if (!loadPNG(vbuff[0], pal, "assets/winter.png")) return;
         setPalette(pal);
         memcpy(vmem, vbuff, IMAGE_SIZE);
@@ -14993,7 +14993,7 @@ namespace wormEffect {
         memset(pal, 0, sizeof(pal));
         memset(tmp, 0, sizeof(tmp));
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Worm")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Worm")) return;
 
         for (int16_t i = 1; i < 16; i++)
         {
@@ -15374,7 +15374,7 @@ namespace rayCastingEffect {
 
     void run()
     {
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Ray-Casting -- Keys: Arrows: move; TAB: show/hide maze")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Ray-Casting -- Keys: Arrows: move; TAB: show/hide maze")) return;
         if (!loadMaze("assets/maze.dat")) return;
         if (!loadPNG(walls[0], pal, "assets/wallr.png")) return;
         if (!loadPNG(floors[0], pal, "assets/floor.png")) return;
@@ -15443,7 +15443,7 @@ namespace chain4Effect {
     {
         int32_t x = 0, y = 0, lmb = 0;
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Chain4 Simulation -- Move your mouse!")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Chain4 Simulation -- Move your mouse!")) return;
         initChain4();
         setMousePosition(0, 0);
         hideMouseCursor();
@@ -15518,7 +15518,7 @@ namespace hardwareScrollEffect {
         RGBA pal[256] = { 0 };
         int16_t x = 0, addx = 1;
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Hardware Scrolling")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Hardware Scrolling")) return;
         if (!loadPNG(vmem[0], pal, "assets/fear.png")) return;
 
         setPalette(pal);
@@ -15550,7 +15550,7 @@ namespace copper3Effect {
 
         memset(pal, 0, sizeof(pal));
 
-        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, 1, "Copper3 Simulation")) return;
+        if (!initScreen(IMAGE_WIDTH, IMAGE_HEIGHT, 8, true, "Copper3 Simulation")) return;
         setPalette(pal);
 
         while (!finished(SDL_SCANCODE_RETURN))

@@ -114,7 +114,7 @@ void showFontsDir(const char* path, const char* ext)
 
 void gfxFontView()
 {
-    if (!initScreen(800, 600, 32, 0, "GFXLIB Fonts")) return;
+    if (!initScreen(800, 600, 32, false, "GFXLIB Fonts")) return;
     showFontsDir("assets", ".xfn");
     cleanup();
 }

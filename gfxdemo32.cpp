@@ -716,7 +716,7 @@ void gfxDemo()
     const char* initMsg = "Please wait while initialize GFXLIB...";
 
     if (!loadFont("assets/sysfont.xfn", 0)) return;
-    if (!initScreen(800, 600, 32, 0, "GFXLIB-Demo32")) return;
+    if (!initScreen(800, 600, 32, false, "GFXLIB-Demo32")) return;
 
     const int32_t cx = getCenterX();
     const int32_t cy = getCenterY();

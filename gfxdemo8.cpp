@@ -1716,7 +1716,7 @@ void magicMirrorDemo()
     mirror &= MAGIC_MIRROR_BOTH;
     manic = manic & (mirror != MAGIC_MIRROR_NONE);
     
-    if (!initScreen(1024, 768, 8, 0, "Magic Mirror Demo")) return;
+    if (!initScreen(1024, 768, 8, false, "Magic Mirror Demo")) return;
 
     const int32_t cx = getCenterX();
     const int32_t cy = getCenterY();
@@ -1751,7 +1751,7 @@ void magicMirrorDemo()
 
 void imageShowDemo()
 {
-    if (!initScreen(800, 600, 32, 0, "Image Show Demo")) return;
+    if (!initScreen(800, 600, 32, false, "Image Show Demo")) return;
     if (!loadFont("assets/fontvn.xfn", 0)) return;
 
     char msgLoading[] = "D9ang ta3i du74 lie65u a3nh PNG & BMP 32bit ma2u, vui lo2ng d9o75i mo65t la1t....";
@@ -1819,7 +1819,7 @@ void rasterDrawingDemo()
     char msgScroll[] = "*** Ca1m o7n ca1c ba5n d9a4 su73 du5ng chu7o7ng tri2nh na2y. Ba5n co1 the63 ta3i toa2n bo65 ma4 nguo62n cu3a chu7o7ng tri2nh ta5i d9i5a chi3 https://github.com/pherosiden/gfxlib. Chu1c Ca1c Ba5n Tha2nh Co6ng       ";
     char msgBanner[] = "Light Banner (c) 1998 - 2026 Nguye64n Ngo5c Va6n";
 
-    if (!initScreen(800, 600, 8, 0, "Raster Drawing Demo")) return;
+    if (!initScreen(800, 600, 8, false, "Raster Drawing Demo")) return;
 
     const int32_t cmx = getMaxX();
     const int32_t cmy = getMaxY();
